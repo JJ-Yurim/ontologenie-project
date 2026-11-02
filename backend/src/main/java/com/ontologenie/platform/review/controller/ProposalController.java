@@ -12,6 +12,8 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import java.util.List;
@@ -92,8 +94,26 @@ public class ProposalController {
                     @Min(value = 1, message = "revision은 1 이상이어야 합니다.")
                     Integer revision,
             @AuthenticationPrincipal LoginAccount loginAccount) {
+
         requireAdmin(loginAccount);
+
         return ApiResponse.of(proposalService.getOptions(id, revision));
+    }
+
+    @GetMapping("/{id}/revisions")
+    public ApiResponse<List<ProposalRevisionResponse>> getRevisions(
+            @PathVariable("id") @Min(value = 1, message = "id는 1 이상이어야 합니다.") long id,
+            @Valid @ModelAttribute ProposalRevisionSearchRequest request,
+            @AuthenticationPrincipal LoginAccount loginAccount) {
+
+        requireAdmin(loginAccount);
+
+        int page = request.page() == null ? 0 : request.page();
+        int size = request.size() == null ? 20 : request.size();
+
+        PageRequest pageable = PageRequest.of(page, size);
+
+        return ApiResponse.ofPage(proposalService.getRevisions(id, pageable));
     }
 
     private static void requireAdmin(LoginAccount loginAccount) {
