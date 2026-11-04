@@ -13,6 +13,8 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -32,6 +34,7 @@ public class ProposalService {
     private final ProposalLatestCheckRepository proposalLatestCheckRepository;
     private final ProposalOptionRepository proposalOptionRepository;
     private final ProposalRevisionQueryRepository proposalRevisionQueryRepository;
+    private final ProposalDecisionQueryRepository proposalDecisionQueryRepository;
 
     public ProposalResponse getProposal(long id) {
         ProposalItem proposal =
@@ -112,6 +115,15 @@ public class ProposalService {
         }
 
         return proposalRevisionQueryRepository.findByProposalItemId(id, pageable);
+    }
+
+    public Page<ProposalDecisionResponse> getDecisions(long id, Pageable pageable) {
+        if (!proposalItemRepository.existsById(id)) {
+            throw new BusinessException(
+                    CommonErrorCode.RESOURCE_NOT_FOUND,
+                    Map.of("resource", "proposal_item", "id", id));
+        }
+        return proposalDecisionQueryRepository.findByProposalItemId(id, pageable);
     }
 
     private Map<Long, LatestCheckResponse> loadLatestChecks(List<ProposalItem> proposals) {
