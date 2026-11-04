@@ -1,6 +1,7 @@
 package project.example.invalid;
 
 import project.example.invalid;
+import project.example.invalid;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 import java.util.Map;
@@ -21,10 +22,10 @@ public record ObjectMappingUpdateResponse(
         Long proposalItemId,
         boolean isActive,
         boolean reloadRequired,
-        String reloadReason) {
+        ReloadReason reloadReason) {
 
     public static ObjectMappingUpdateResponse of(
-            ObjectMappingResponse mapping, String reloadReason) {
+            ObjectMappingResponse mapping, ReloadReason reloadReason) {
         return new ObjectMappingUpdateResponse(
                 mapping.id(),
                 mapping.sourceResourceId(),
