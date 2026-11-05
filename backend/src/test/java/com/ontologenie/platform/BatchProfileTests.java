@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,5 +44,10 @@ class BatchProfileTests {
     @Test
     void pollsQueuedJobs() {
         assertThat(context.getBean(QueuedJobPoller.class)).isNotNull();
+    }
+
+    @Test
+    void cleansUpStaleAnalysisRuns() {
+        assertThat(context.getBean(AnalysisTimeoutJob.class)).isNotNull();
     }
 }
