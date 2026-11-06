@@ -1,5 +1,6 @@
 package project.example.invalid;
 
+import project.example.invalid;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -18,5 +19,15 @@ public record ProposalRevisionResponse(
         if (evidence == null) {
             evidence = Map.of();
         }
+    }
+
+    public static ProposalRevisionResponse from(ProposalRevision revision) {
+        return new ProposalRevisionResponse(
+                revision.getRevision(),
+                revision.getPayload(),
+                revision.getEvidence(),
+                revision.getAiConfidence(),
+                revision.getCreatedBy(),
+                revision.getCreatedAt());
     }
 }
