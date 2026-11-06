@@ -4,6 +4,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -33,6 +34,7 @@ public class ReassignmentPlanHandler implements ActionHandler {
 
     private final ReassignmentPlanValidator validator;
     private final ReassignmentPlanRepository plans;
+    private final AgentMessageRepository agentMessages;
     private final ReassignmentProperties properties;
     private final JsonMapper json;
 
@@ -70,7 +72,9 @@ public class ReassignmentPlanHandler implements ActionHandler {
         Long conversationId =
                 context.agentMessageId() == null
                         ? null
-                        : plans.conversationOf(context.agentMessageId()).orElse(null);
+                        : agentMessages
+                                .findConversationIdById(context.agentMessageId())
+                                .orElse(null);
         Instant dataAsOf = OffsetDateTime.parse(input.dataAsOf()).toInstant();
         Map<String, Object> selectionBasis =
                 input.selectionBasis() == null ? Map.of() : input.selectionBasis();
