@@ -33,7 +33,7 @@ public class ProposalService {
     private final ProposalItemRepository proposalItemRepository;
     private final ProposalLatestCheckRepository proposalLatestCheckRepository;
     private final ProposalOptionRepository proposalOptionRepository;
-    private final ProposalRevisionQueryRepository proposalRevisionQueryRepository;
+    private final ProposalRevisionRepository proposalRevisionRepository;
     private final ReviewDecisionRepository reviewDecisionRepository;
 
     public ProposalResponse getProposal(long id) {
@@ -91,7 +91,7 @@ public class ProposalService {
                                                 Map.of("resource", "proposal_item", "id", id)));
 
         int targetRevision = revision == null ? proposal.getRevision() : revision;
-        if (!proposalOptionRepository.existsRevision(id, targetRevision)) {
+        if (!proposalRevisionRepository.existsByProposalItemIdAndRevision(id, targetRevision)) {
             throw new BusinessException(
                     CommonErrorCode.RESOURCE_NOT_FOUND,
                     Map.of(
@@ -114,7 +114,9 @@ public class ProposalService {
                     Map.of("resource", "proposal_item", "id", id));
         }
 
-        return proposalRevisionQueryRepository.findByProposalItemId(id, pageable);
+        return proposalRevisionRepository
+                .findByProposalItemIdOrderByRevisionAsc(id, pageable)
+                .map(ProposalRevisionResponse::from);
     }
 
     public Page<ProposalDecisionResponse> getDecisions(long id, Pageable pageable) {
