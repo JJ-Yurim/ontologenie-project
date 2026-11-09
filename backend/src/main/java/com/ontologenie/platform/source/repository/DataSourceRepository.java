@@ -3,6 +3,7 @@ package project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,6 +13,8 @@ import org.springframework.data.repository.query.Param;
 public interface DataSourceRepository extends JpaRepository<DataSource, Long> {
 
     boolean existsByCode(String code);
+
+    Optional<DataSource> findByCode(String code);
 
     /** 조건이 null이면 거르지 않는다. 등록 순서로 돌려준다 (API 009). */
     @Query(
