@@ -56,7 +56,7 @@ public class SourceRowConverter {
     }
 
     /** 원천 키가 비어 있으면 object가 null이다. */
-    public Conversion convert(long resourceId, MappingPlan mapping, Row row) {
+    public Conversion convert(long resourceId, MappingPlan mapping, SourceRow row) {
         Map<String, Object> sourceKey = new LinkedHashMap<>();
         for (String column : mapping.keyColumns()) {
             String text = row.keyTexts().get(column);
