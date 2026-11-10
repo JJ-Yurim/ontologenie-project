@@ -15,6 +15,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -143,6 +144,8 @@ public class ProposalService {
     }
 
     private ProposalResponse toResponse(ProposalItem proposal, LatestCheckResponse latestCheck) {
+        // 검사 대상이 아닌 종류는 latestCheck를 주지 않는다. 이 정책 전에 접수돼 "자동 시험 미지원"으로 실패한 검사가 남아 있어도 승인과 무관하다.
+        boolean checkRequired = CandidateCheckTarget.requiresCheck(proposal.getItemKind());
         return new ProposalResponse(
                 proposal.getId(),
                 proposal.getAnalysisRunId(),
@@ -156,6 +159,7 @@ public class ProposalService {
                 proposal.getApplyStatus(),
                 proposal.getApplyError(),
                 proposal.getAppliedAt(),
-                latestCheck);
+                checkRequired,
+                checkRequired ? latestCheck : null);
     }
 }
