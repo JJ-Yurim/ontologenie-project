@@ -40,7 +40,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
             "ONTOLOGENIE_SOURCE_CREDENTIAL_KEY_1=dGVzdC1vbmx5LXNvdXJjZS1jcmVkZW50aWFsLWtleSE="
         })
 @ActiveProfiles("batch")
-@Import(TestcontainersConfiguration.class)
+@Import(SourceTestcontainersConfiguration.class)
 class SourceConnectionCheckJobTests {
 
     static final String PUBLICATION = "axc_src_cdc";
