@@ -22,6 +22,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -117,6 +118,10 @@ public class ProposalCommandService {
             newOptions.add(ProposalOption.manual(item, i + 1, option.payload(), option.evidence()));
         }
         proposalOptions.saveAllAndFlush(newOptions);
+        // 검사 대상이 아닌 종류는 후보 검사를 접수하지 않는다. 개정 기록은 proposal_revision(created_by)에 남는다.
+        if (!CandidateCheckTarget.requiresCheck(item.getItemKind())) {
+            return ProposalWriteResponse.from(item, null);
+        }
         long checkId =
                 checks.enqueue(
                         item.getId(),

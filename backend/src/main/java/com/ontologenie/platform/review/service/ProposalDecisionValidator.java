@@ -9,6 +9,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -71,8 +72,10 @@ public class ProposalDecisionValidator {
                     "selectedOptionId", "같은 후보·revision의 선택지를 지정해 주세요.");
         }
 
+        // 검사 대상이 아닌 종류(CandidateCheckTarget)는 승인에 검사 결과를 요구하지 않고 근거 검사도 없다(null).
         Long basisCheckRunId = null;
-        if ("APPROVE".equals(request.decision())) {
+        if ("APPROVE".equals(request.decision())
+                && CandidateCheckTarget.requiresCheck(item.getItemKind())) {
             basisCheckRunId =
                     checks.findSuccessfulCheckRunId(proposalId, item.getRevision()).orElse(null);
             if (basisCheckRunId == null) {
