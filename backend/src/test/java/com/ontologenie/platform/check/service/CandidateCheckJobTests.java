@@ -41,7 +41,7 @@ import tools.jackson.databind.json.JsonMapper;
             "ONTOLOGENIE_SOURCE_CREDENTIAL_KEY_1=dGVzdC1vbmx5LXNvdXJjZS1jcmVkZW50aWFsLWtleSE="
         })
 @ActiveProfiles("batch")
-@Import(TestcontainersConfiguration.class)
+@Import(SourceTestcontainersConfiguration.class)
 class CandidateCheckJobTests {
 
     @MockitoBean QueuedJobPoller poller;
