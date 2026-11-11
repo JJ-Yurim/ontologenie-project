@@ -18,6 +18,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
@@ -132,6 +133,16 @@ public class ObjectQueryService
                 request.linkTypeId(),
                 direction,
                 page);
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public List<ObjectLinkGroupResponse> linkGroups(LoginAccount actor, long objectId) {
+        Set<Long> visibleTypeIds = dataAccessPolicy.of(actor).visibleObjectTypeIds();
+        if (visibleTypeIds.isEmpty() || !objects.existsActive(objectId, visibleTypeIds)) {
+            throw notFound(objectId);
+        }
+        return objects.linkGroups(objectId, visibleTypeIds);
     }
 
     @Override
