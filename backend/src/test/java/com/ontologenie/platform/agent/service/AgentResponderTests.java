@@ -11,6 +11,8 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -112,7 +114,9 @@ class AgentResponderTests {
 
         assertThat(toolNames(prompt))
                 .containsExactlyInAnyOrder(
-                        AgentQueryTools.OBJECT_EXECUTIONS, AgentQueryTools.OBJECT_SEARCH);
+                        AgentQueryTools.OBJECT_EXECUTIONS,
+                        AgentQueryTools.OBJECT_SEARCH,
+                        AgentModelSummaryTools.MODEL_SUMMARY);
     }
 
     @Test
@@ -126,6 +130,7 @@ class AgentResponderTests {
                 .containsExactlyInAnyOrder(
                         AgentQueryTools.OBJECT_EXECUTIONS,
                         AgentQueryTools.OBJECT_SEARCH,
+                        AgentModelSummaryTools.MODEL_SUMMARY,
                         AgentObjectDetailTools.OBJECT_DETAIL,
                         AgentObjectDetailTools.OBJECT_LINKS,
                         AgentObjectEvidenceTools.OBJECT_LINK_EVIDENCE);
@@ -163,6 +168,8 @@ class AgentResponderTests {
                         mock(ObjectSearchQuery.class),
                         beans.getBeanProvider(ObjectDetailQuery.class),
                         beans.getBeanProvider(ObjectEvidenceQuery.class),
+                        mock(ModelSummaryService.class),
+                        mock(DataAccessPolicy.class),
                         actionTools,
                         CLOCK,
                         reasoningEffort);
