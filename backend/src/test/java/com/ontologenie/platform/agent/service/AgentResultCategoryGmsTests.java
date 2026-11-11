@@ -18,6 +18,8 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
 import java.time.Clock;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -60,6 +62,8 @@ class AgentResultCategoryGmsTests {
     private static final int RUNS = 3;
 
     @Autowired ObjectProvider<ChatModel> chatModels;
+    @Autowired ModelSummaryService modelSummary;
+    @Autowired DataAccessPolicy dataAccess;
     @MockitoBean AgentActionTools actionTools;
 
     @Value("${ontologenie.agent.reasoning-effort:none}")
@@ -219,6 +223,8 @@ class AgentResultCategoryGmsTests {
                 objectSearch,
                 beans.getBeanProvider(ObjectDetailQuery.class),
                 beans.getBeanProvider(ObjectEvidenceQuery.class),
+                modelSummary,
+                dataAccess,
                 actionTools,
                 Clock.systemUTC(),
                 reasoningEffort);
