@@ -6,6 +6,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import java.util.List;
@@ -44,17 +45,16 @@ public class AuditExecutionController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<ActionExecutionDetailResponse> get(
+    public ApiResponse<AuditExecutionDetailResponse> get(
             @PathVariable("id") @Min(1) long id,
             @AuthenticationPrincipal LoginAccount loginAccount) {
         return ApiResponse.of(auditExecutionQueryService.get(loginAccount, id));
     }
 
-    /** 098. 명세상 097과 같은 응답이다(실행 기록과 변경 전후). */
     @GetMapping("/{id}/changes")
-    public ApiResponse<ActionExecutionDetailResponse> changes(
+    public ApiResponse<AuditExecutionChangesResponse> changes(
             @PathVariable("id") @Min(1) long id,
             @AuthenticationPrincipal LoginAccount loginAccount) {
-        return ApiResponse.of(auditExecutionQueryService.get(loginAccount, id));
+        return ApiResponse.of(auditExecutionQueryService.changes(loginAccount, id));
     }
 }
