@@ -22,6 +22,9 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
+import project.example.invalid;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import java.util.List;
@@ -42,7 +45,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 원천 정보·연결 검사·자원 목록·수동 다시 읽기 (API 009~015, 073, 100, FN-SRC-01·02, FN-BAT-03). 모두 ADMIN만 쓸 수 있다.
+ * 원천 정보·연결 검사·자원 목록·수동 다시 읽기 (API 009~016, 073, 100, FN-SRC-01·02, FN-BAT-03). 모두 ADMIN만 쓸 수 있다.
  */
 @RestController
 @RequestMapping("/api/v1/sources")
@@ -55,6 +58,7 @@ public class DataSourceController {
     private final DataSourceService dataSourceService;
     private final SourceConnectionCheckService connectionCheckService;
     private final SourceCatalogService catalogService;
+    private final SourceSampleRequestService sampleRequestService;
     private final SyncRunRequestService syncRunRequestService;
 
     @GetMapping
@@ -153,6 +157,21 @@ public class DataSourceController {
             @AuthenticationPrincipal LoginAccount loginAccount) {
         requireAdmin(loginAccount);
         return ApiResponse.of(catalogService.columns(id, resourceId));
+    }
+
+    @PostMapping("/{id}/resources/{resourceId}/samples")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public ApiResponse<SourceSampleAcceptedResponse> requestSample(
+            @PathVariable("id") @Min(1) long id,
+            @PathVariable("resourceId") @Min(1) long resourceId,
+            @Valid @RequestBody(required = false) SourceSampleRequest request,
+            @AuthenticationPrincipal LoginAccount loginAccount) {
+        requireAdmin(loginAccount);
+        int rowLimit =
+                request == null || request.rowLimit() == null
+                        ? SourceSampleRequest.DEFAULT_ROW_LIMIT
+                        : request.rowLimit();
+        return ApiResponse.of(sampleRequestService.request(id, resourceId, rowLimit, loginAccount));
     }
 
     private static PageRequest page(Integer page, Integer size) {
