@@ -20,6 +20,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -60,6 +61,7 @@ class AgentResponderGmsTests {
     @Autowired ObjectProvider<ObjectEvidenceQuery> objectEvidence;
     @Autowired ModelSummaryService modelSummary;
     @Autowired DataAccessPolicy dataAccess;
+    @Autowired PropertyValueSampleService propertyValues;
     @Autowired JdbcClient jdbc;
     @MockitoBean AgentActionTools actionTools;
     @Autowired CompletionEstimator completionEstimator;
@@ -197,6 +199,7 @@ class AgentResponderGmsTests {
                 dataAccess,
                 actionTools,
                 completionEstimator,
+                propertyValues,
                 Clock.systemUTC(),
                 reasoningEffort);
     }
