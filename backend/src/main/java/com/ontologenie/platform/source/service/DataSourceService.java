@@ -19,7 +19,6 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
-import project.example.invalid;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import java.util.HashSet;
@@ -166,10 +165,8 @@ public class DataSourceService {
                             "expected",
                             RecoveryReason.SOURCE_CHANGED.name()));
         }
-        List<SourceResource> tables =
-                resourceRepository.findByDataSourceIdAndSyncStrategy(id, SyncStrategy.CDC);
-        tables.forEach(SourceResource::requireFullReload);
-        return new CdcReconnectResponse(id, RecoveryReason.SLOT_LOST.name(), tables.size());
+        int tables = resourceRepository.requireFullReloadOfTables(id, SyncStrategy.CDC);
+        return new CdcReconnectResponse(id, RecoveryReason.SLOT_LOST.name(), tables);
     }
 
     DataSource findDataSource(Long id) {
