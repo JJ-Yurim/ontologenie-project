@@ -2,7 +2,6 @@ package project.example.invalid;
 
 import project.example.invalid;
 import project.example.invalid;
-import project.example.invalid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,12 +39,10 @@ public class DataAccessPolicy {
      */
     @Transactional(readOnly = true)
     public DataAccess forDefinitions() {
-        return new DataAccess(
-                dataScopeRepository.findAll(RoleCode.ADMIN.name(), true), DataPurpose.DEFINITIONS);
+        return new DataAccess(dataScopeRepository.findAllDefinitions(), DataPurpose.DEFINITIONS);
     }
 
     private DataAccess scope(LoginAccount actor, DataPurpose purpose) {
-        boolean admin = RoleCode.ADMIN.name().equals(actor.roleCode());
-        return new DataAccess(dataScopeRepository.findAll(actor.roleCode(), admin), purpose);
+        return new DataAccess(dataScopeRepository.findAll(actor.roleCode()), purpose);
     }
 }
