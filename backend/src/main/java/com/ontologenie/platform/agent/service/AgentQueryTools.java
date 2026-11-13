@@ -10,6 +10,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -181,6 +182,7 @@ public class AgentQueryTools {
                         Page<ObjectSearchResponse> page =
                                 objects.search(
                                         session.asker(),
+                                        DataPurpose.MODEL,
                                         new ObjectSearchRequest(
                                                 q,
                                                 objectTypeId,
