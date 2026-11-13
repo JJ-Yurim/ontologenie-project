@@ -3,6 +3,7 @@ package project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +46,8 @@ public class AgentObjectEvidenceTools {
                                     long id = AgentQueryTools.required(objectId, "objectId");
                                     long link = AgentQueryTools.required(linkId, "linkId");
                                     ObjectLinkEvidenceResponse found =
-                                            evidence.linkEvidence(session.asker(), id, link);
+                                            evidence.linkEvidence(
+                                                    session.asker(), DataPurpose.MODEL, id, link);
                                     AgentResultCategory category = evidenceCategory(found);
                                     // 공개한 근거는 관계 양 끝 객체의 표 기준으로 시점을 구한다(145).
                                     return new AgentQuerySession.Outcome(

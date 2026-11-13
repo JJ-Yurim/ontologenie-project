@@ -4,6 +4,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -210,6 +211,7 @@ public class AgentTargetResolver {
                 () ->
                         objects.search(
                                         session.asker(),
+                                        DataPurpose.MODEL,
                                         new ObjectSearchRequest(query, null, null, 0, SEARCH_SIZE))
                                 .getContent());
     }
@@ -224,7 +226,9 @@ public class AgentTargetResolver {
         return lookup(
                 Map.of("q", value, "matchBy", PROPERTY_VALUE),
                 session,
-                () -> objects.findByPropertyValue(session.asker(), value, SEARCH_SIZE));
+                () ->
+                        objects.findByPropertyValue(
+                                session.asker(), DataPurpose.MODEL, value, SEARCH_SIZE));
     }
 
     private List<ObjectSearchResponse> lookup(

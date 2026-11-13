@@ -8,6 +8,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
@@ -111,7 +112,7 @@ public class CompletionEstimator {
         CompletionEstimateProperties.Operation operation = properties.operation();
         CompletionEstimateProperties.Routing routing = properties.routing();
         CompletionEstimateProperties.Equipment equipment = properties.equipment();
-        DataAccess access = dataAccessPolicy.of(asker);
+        DataAccess access = dataAccessPolicy.forModel(asker);
 
         Set<Long> ids = new LinkedHashSet<>(workOrderIds);
         if (equipmentId != null) {
@@ -294,7 +295,7 @@ public class CompletionEstimator {
     private String label(LoginAccount asker, ObjectRow machine, Visibility visibility) {
         String name;
         try {
-            name = details.detail(asker, machine.id()).displayName();
+            name = details.detail(asker, DataPurpose.MODEL, machine.id()).displayName();
         } catch (BusinessException e) {
             name = "#" + machine.id();
         }
