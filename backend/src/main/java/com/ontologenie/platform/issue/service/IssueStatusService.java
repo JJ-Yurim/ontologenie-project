@@ -9,6 +9,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
@@ -32,9 +33,12 @@ public class IssueStatusService {
     private final IssueRepository issueRepository;
     private final IssueStatusRepository issueStatusRepository;
     private final Clock clock;
+    private final IssueResponses responses;
 
     @Transactional
-    public IssueResponse change(long issueId, IssueStatusChangeRequest request, long accountId) {
+    public IssueResponse change(
+            long issueId, IssueStatusChangeRequest request, LoginAccount actor) {
+        long accountId = actor.id();
         IssueStatus target = IssueStatus.valueOf(request.status());
         requireRunOnlyForResolution(target, request.resolvedCheckRunId());
 
@@ -92,7 +96,7 @@ public class IssueStatusService {
                 request.resolvedCheckRunId(),
                 accountId,
                 now);
-        return IssueResponse.from(issue);
+        return responses.of(actor, "ISSUE_STATUS", issue);
     }
 
     /**
