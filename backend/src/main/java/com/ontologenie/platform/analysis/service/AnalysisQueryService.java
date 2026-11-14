@@ -9,6 +9,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -32,11 +33,15 @@ public class AnalysisQueryService {
     }
 
     public Page<ProposalResponse> proposals(
-            long id, AnalysisProposalSearchRequest request, Pageable pageable) {
+            LoginAccount viewer,
+            long id,
+            AnalysisProposalSearchRequest request,
+            Pageable pageable) {
         if (!repository.exists(id)) {
             throw notFound();
         }
         return proposals.searchByAnalysis(
+                viewer,
                 id,
                 new ProposalSearchRequest(
                         "AI",
