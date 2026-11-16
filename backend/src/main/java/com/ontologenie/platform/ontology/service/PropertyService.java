@@ -29,6 +29,7 @@ import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
 import project.example.invalid;
+import project.example.invalid;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -318,9 +319,13 @@ public class PropertyService {
                     sourceColumnRepository.findById(mapping.getSourceColumnId()).orElse(null);
             SourceResource resource =
                     sourceResourceRepository.findById(mapping.getSourceResourceId()).orElse(null);
+            // 대응표에 있는 값만 바꾸는(MAP_KNOWN) 매핑은 결과가 닫혀 있어 막지 않는다(448).
             if (column != null
                     && resource != null
-                    && sourceColumnPolicy.gradeOf(resource.getResourceKey(), column.getColumnName())
+                    && ClosedTransform.gradeOfStored(
+                                    sourceColumnPolicy.gradeOf(
+                                            resource.getResourceKey(), column.getColumnName()),
+                                    mapping.getTransformSteps())
                             == SourceColumnGrade.RESTRICTED) {
                 throw new BusinessException(
                         CommonErrorCode.BUSINESS_RULE_VIOLATION,
