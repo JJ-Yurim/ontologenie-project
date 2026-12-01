@@ -1,0 +1,250 @@
+.workspace-main:has(.reassignment-page) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--app-header-height));
+  padding-bottom: 16px;
+}
+.reassignment-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.plan-workspace {
+  display: grid;
+  flex: 1;
+  min-height: 420px;
+  grid-template-columns: minmax(0, 2.2fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.plan-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+}
+.plan-panel-heading,
+.plan-detail-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.plan-panel-heading {
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ui-border);
+}
+.plan-panel-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.plan-count,
+.plan-help {
+  color: var(--ui-text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.plan-count {
+  margin-left: 12px;
+}
+.plan-filters {
+  flex-shrink: 0;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+}
+.plan-filters label,
+.plan-equipment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.plan-filter-actions,
+.plan-route {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plan-filters input,
+.plan-filters select {
+  min-width: 160px;
+  max-width: 100%;
+}
+.plan-equipment-field {
+  min-width: 0;
+}
+.plan-filters select {
+  width: 240px;
+}
+.plan-equipment-error {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+}
+.plan-list-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.plan-list-body > .ui-feedback--empty {
+  border: 0;
+}
+.plan-list-body .ui-table-container {
+  width: 100%;
+  max-height: 100%;
+  align-self: flex-start;
+  overflow: auto;
+}
+.plan-list-body .ui-table {
+  min-width: 800px;
+}
+.plan-list-body .ui-table :is(th, td) {
+  text-align: center;
+  vertical-align: middle;
+}
+.plan-route {
+  justify-content: center;
+}
+.plan-list-body thead {
+  position: sticky;
+  top: 0;
+  background: var(--ui-surface-subtle);
+}
+.plan-list-body tr[data-selected='true'] {
+  background: var(--ui-brand-subtle);
+}
+.plan-list-body tbody tr {
+  cursor: pointer;
+}
+.plan-list-body tbody tr:hover {
+  background: var(--ui-brand-subtle);
+}
+.plan-select {
+  color: var(--ui-brand-strong);
+  font-weight: 600;
+  padding: 0;
+  white-space: nowrap;
+}
+.plan-pagination {
+  flex-shrink: 0;
+  min-height: 49px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--ui-border);
+}
+.plan-pagination .ui-pagination {
+  margin: 0;
+  padding: 0;
+}
+.plan-pagination .ui-pagination-controls {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.plan-pagination .ui-pagination button {
+  min-width: 28px;
+  min-height: 32px;
+  height: 32px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-panel a {
+  color: var(--ui-brand-strong);
+  overflow-wrap: anywhere;
+}
+.plan-panel a:hover {
+  text-decoration: underline;
+}
+.plan-route > div {
+  display: flex;
+  flex-direction: column;
+}
+.plan-detail-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.plan-detail-title {
+  justify-content: start;
+  margin-bottom: 16px;
+}
+.plan-detail-title h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.plan-movement {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 16px;
+  background: var(--ui-surface-subtle);
+  border-radius: var(--ui-radius);
+  padding: 16px;
+}
+.plan-movement > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.plan-movement > div > span {
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+}
+.plan-movement a {
+  font-weight: 600;
+}
+.plan-detail-body dl {
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 10px 12px;
+}
+.plan-detail-body dd {
+  overflow-wrap: anywhere;
+}
+.plan-conversation-link.ui-button {
+  display: flex;
+  margin-top: 24px;
+  color: white;
+}
+.plan-detail-body > .plan-help {
+  margin-top: 24px;
+}
+@media (max-width: 1150px) {
+  .workspace-main:has(.reassignment-page) {
+    height: auto;
+  }
+  .plan-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-panel {
+    height: 590px;
+  }
+}
+@media (max-width: 600px) {
+  .plan-filters > label,
+  .plan-equipment-field {
+    width: 100%;
+  }
+}

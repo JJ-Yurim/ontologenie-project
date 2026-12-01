@@ -1,0 +1,208 @@
+.accounts-page {
+  max-height: max(
+    480px,
+    calc(
+      100dvh - var(--app-header-height, 64px) - 2 *
+        var(--app-page-padding, 24px)
+    )
+  );
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.accounts-page .accounts-filter {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 2fr) minmax(120px, 1fr) minmax(100px, 0.8fr)
+    auto auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 0;
+  border: 0;
+  flex-shrink: 0;
+}
+.accounts-filter label {
+  min-width: 0;
+}
+.accounts-filter .accounts-create {
+  margin-left: 12px;
+}
+.accounts-results {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.accounts-results > .ui-table-container {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.accounts-table {
+  table-layout: fixed;
+  min-width: 650px;
+}
+.accounts-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ui-surface-subtle);
+}
+.accounts-table :is(th, td) {
+  vertical-align: middle;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.accounts-page > :is(.ui-pagination, .ui-pagination-empty) {
+  flex-shrink: 0;
+}
+.accounts-editor-page .account-form {
+  max-width: 960px;
+  padding: 0;
+  border: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.account-editor-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ui-border);
+}
+.account-self-confirmation input[type='checkbox'] {
+  width: auto;
+}
+.account-required-note {
+  margin-top: 16px;
+  text-align: right;
+}
+.account-required-note span,
+.account-label--required::after {
+  color: var(--ui-input-invalid-border);
+  font-weight: 600;
+}
+.account-label--required::after {
+  content: ' *';
+  content: ' *' / '';
+}
+.account-form label > .account-label {
+  font-weight: 500;
+}
+.account-sections {
+  min-width: 0;
+}
+.account-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+.account-section:first-child {
+  padding-top: 8px;
+}
+.account-section-heading {
+  flex: 1 1 200px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.account-section-body {
+  flex: 999 1 420px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+.account-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+.account-fields label {
+  min-width: 0;
+}
+.account-fields label :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+.account-permissions {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.account-permissions h4 {
+  font-weight: 600;
+}
+.account-permissions h4 span {
+  color: var(--ui-text-secondary);
+  font-weight: 400;
+}
+.account-permission-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 16px;
+}
+.account-permission-code {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--ui-border);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.account-permission-code code {
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.account-form > :is(.ui-button, [role='alert'], p:not(.account-required-note)) {
+  margin-top: 16px;
+}
+.account-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+.account-form-footer p {
+  flex: 1 1 360px;
+}
+@media (max-width: 1000px) {
+  .accounts-page .accounts-filter {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .accounts-filter .accounts-create {
+    margin-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .accounts-page {
+    max-height: none;
+    height: auto;
+    min-height: 0;
+  }
+  .accounts-page .accounts-filter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .accounts-filter label:first-child {
+    grid-column: 1 / -1;
+  }
+  .accounts-results > .ui-table-container {
+    flex: auto;
+    max-height: 60dvh;
+  }
+  .account-fields,
+  .account-permission-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

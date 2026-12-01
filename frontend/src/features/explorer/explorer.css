@@ -1,0 +1,904 @@
+.explorer-page {
+  min-width: 0;
+  container: explorer-page / inline-size;
+}
+.explorer-demo-notice {
+  margin-bottom: 8px;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.app-shell .workspace-main:has(> .explorer-page) {
+  padding-block: 8px;
+}
+@media (min-width: 1280px) {
+  .app-shell .workspace-main:has(> .explorer-page) {
+    padding-block: var(--app-page-padding);
+  }
+}
+.explorer-search {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 0.8fr) minmax(180px, 1.3fr) minmax(150px, 0.8fr)
+    minmax(160px, 1fr) auto;
+  align-items: end;
+  gap: 12px 16px;
+}
+.explorer-field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ui-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.explorer-field {
+  width: 100%;
+}
+.explorer-search-actions {
+  display: flex;
+  gap: 8px;
+}
+.explorer-search-help {
+  grid-column: 1 / -1;
+  color: var(--ui-text-secondary);
+  font-size: 14px;
+  line-height: 21px;
+}
+.explorer-search-help button {
+  color: var(--ui-brand-strong);
+}
+.explorer-workbench {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 16px;
+}
+.explorer-panel {
+  min-width: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.explorer-panel-heading {
+  display: flex;
+  min-height: 56px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--ui-border);
+  padding: 8px 16px;
+}
+.explorer-panel-heading h2 {
+  color: var(--ui-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.explorer-count {
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.explorer-panel-body {
+  padding: 16px;
+}
+.explorer-panel-body > div > h2 {
+  font-size: 16px;
+  line-height: 24px;
+}
+.explorer-panel-body :is(p, li, dd, dt) {
+  overflow-wrap: anywhere;
+}
+.explorer-object-list {
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.explorer-list,
+.explorer-list > section {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.explorer-list > section {
+  flex: 1;
+}
+.explorer-list .explorer-object-list {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow-y: auto;
+}
+.explorer-list
+  :is(.explorer-panel-heading, .explorer-related-context, .ui-pagination) {
+  flex-shrink: 0;
+}
+.explorer-list .ui-pagination {
+  border-top: 1px solid var(--ui-border);
+  padding: 8px;
+}
+.explorer-object-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 88px;
+  min-height: 88px;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--ui-border);
+  padding: 4px 12px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  text-align: left;
+}
+.explorer-object-row:hover {
+  background: var(--ui-surface-subtle);
+}
+.explorer-object-row[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--ui-brand);
+  background: var(--ui-brand-subtle);
+}
+.explorer-object-meta {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.explorer-object-meta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.explorer-object-name {
+  display: -webkit-box;
+  flex-shrink: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+.explorer-object-context {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.explorer-detail-body {
+  max-height: 620px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.explorer-detail-hint {
+  color: var(--ui-text-secondary);
+  line-height: 24px;
+}
+.explorer-detail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.explorer-panel-body .explorer-detail-title {
+  margin-top: 4px;
+  color: var(--ui-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+}
+.explorer-source-caption {
+  margin: 8px 0 12px;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.explorer-detail-times {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+.explorer-detail-times dt {
+  color: var(--ui-text-secondary);
+}
+.explorer-detail-section-title {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.explorer-properties > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  border-bottom: 1px solid var(--ui-border);
+  padding: 8px 0;
+}
+.explorer-properties dt {
+  color: var(--ui-text-secondary);
+  font-weight: 500;
+}
+.explorer-properties dd {
+  color: var(--ui-text);
+  word-break: break-word;
+}
+.explorer-properties .explorer-restricted {
+  color: var(--ui-text-secondary);
+}
+/* 1440×900에서 관계도 그림 전체가 첫 화면에 들어오도록 창 높이에 맞춘다. */
+.explorer-graph-canvas {
+  height: 480px;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-subtle);
+}
+.explorer-graph-canvas > .object-graph-canvas {
+  min-width: 0;
+  min-height: 100%;
+}
+.object-graph-canvas {
+  background-color: var(--ui-surface-subtle);
+}
+.object-graph-node,
+.object-graph-center {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.object-graph-node {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 14px;
+}
+/* 반투명 보라를 흰 바탕 위에 겹쳐 불투명하게 칠한다. 연결선이 글자 위로 비치지 않는다. */
+.object-graph-node[aria-pressed='true'] {
+  border: 2px solid var(--ui-brand-strong);
+  background:
+    linear-gradient(var(--ui-brand-subtle), var(--ui-brand-subtle)),
+    var(--ui-surface);
+}
+.object-graph-center-name {
+  display: block;
+}
+.object-graph-edge {
+  stroke: var(--ui-input-border);
+  stroke-width: 1.2;
+}
+.object-graph-edge[data-selected='true'] {
+  stroke: var(--ui-brand-strong);
+  stroke-width: 1.8;
+}
+.object-graph-arrow {
+  fill: var(--ui-input-border);
+}
+.object-graph-arrow.is-selected {
+  fill: var(--ui-brand-strong);
+}
+.object-graph-label {
+  position: absolute;
+  display: block;
+  width: max-content;
+  max-width: 10rem;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-subtle);
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.object-graph-label:hover {
+  text-decoration: underline;
+}
+.object-graph-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.object-graph-label[data-selected='true'] {
+  color: var(--ui-brand-strong);
+  font-weight: 600;
+}
+/* 한국어는 단어 단위로 줄을 바꾸고, 띄어쓰기 없는 긴 이름은 칸 안에서 아무 곳에서나 줄을 바꾼다. */
+.explorer-object-name,
+.explorer-panel-heading h2,
+.explorer-panel-body .explorer-detail-title,
+.model-graph-node,
+.model-graph-edge-label {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.explorer-panel-heading h2 {
+  min-width: 0;
+}
+/* 빈 결과 안내를 목록 칸 안에서 또 상자로 감싸지 않는다(이 화면만). */
+.explorer-object-list .ui-feedback--empty {
+  border: 0;
+}
+.object-graph-center {
+  border-color: var(--ui-brand);
+  background:
+    linear-gradient(var(--ui-brand-subtle), var(--ui-brand-subtle)),
+    var(--ui-surface);
+  color: var(--ui-text);
+}
+.object-graph-center :is(span, strong) {
+  color: inherit;
+}
+.explorer-page .text-slate-500 {
+  color: var(--ui-text-secondary);
+}
+.explorer-page .text-slate-400 {
+  color: var(--ui-text-secondary);
+}
+.explorer-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+/* 그림 안의 보기 도구와 왼쪽 아래 배율 버튼 */
+.model-graph-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.model-graph-zoom button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.model-graph-zoom button + button {
+  border-left: 1px solid var(--ui-border);
+}
+.model-graph-zoom button:hover:not(:disabled) {
+  background: var(--ui-surface-subtle);
+}
+.model-graph-zoom button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.model-graph-zoom button[aria-pressed='true'] {
+  background: var(--ui-brand-subtle);
+  color: var(--ui-brand-strong);
+  box-shadow: inset 0 -2px 0 var(--ui-brand-strong);
+}
+.model-graph-scale {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.model-graph-scale button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.model-graph-scale button + button {
+  border-left: 0;
+  border-top: 1px solid var(--ui-border);
+}
+.model-graph-node {
+  font-size: 14px;
+  border-radius: var(--ui-radius);
+}
+.model-graph-node[aria-pressed='true'] {
+  border-color: var(--ui-brand-strong);
+  background: var(--ui-brand-subtle);
+  color: var(--ui-text);
+}
+.model-graph-node[aria-pressed='true'] span {
+  color: var(--ui-text-secondary);
+}
+.model-graph-caption,
+.model-graph-direction-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.model-graph-caption {
+  margin-top: 12px;
+  color: var(--ui-text-secondary);
+  font-size: 14px;
+  line-height: 21px;
+}
+.model-graph-fullscreen-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 14px;
+}
+.explorer-graph-canvas:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--ui-surface-subtle);
+}
+.model-graph-legend-in {
+  color: #657319;
+}
+.model-graph-legend-out {
+  color: var(--ui-brand-strong);
+}
+
+.explorer-detail-shortcut {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .explorer-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .explorer-search-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .explorer-workbench {
+    grid-template-columns: 304px minmax(0, 1fr);
+  }
+  .explorer-detail {
+    position: static;
+    grid-column: 2;
+  }
+  .explorer-detail-body {
+    max-height: 640px;
+  }
+  .explorer-list {
+    grid-row: span 2;
+    align-self: start;
+  }
+}
+@media (max-width: 600px) {
+  .explorer-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-detail {
+    grid-column: auto;
+    grid-row: 2;
+    scroll-margin-top: 72px;
+  }
+  .explorer-graph {
+    grid-row: 3;
+  }
+  .explorer-detail-shortcut {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+  .explorer-list {
+    grid-row: auto;
+  }
+  .explorer-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-object-list {
+    max-height: none;
+  }
+}
+
+.explorer-object-row[aria-pressed='true'] .explorer-object-name {
+  font-weight: 600;
+}
+.explorer-graph > .explorer-panel-heading {
+  flex-wrap: nowrap;
+  padding-inline: 12px;
+}
+.explorer-graph > .explorer-panel-heading h2 {
+  flex: 1;
+}
+.explorer-panel-actions {
+  flex-shrink: 0;
+  gap: 8px;
+}
+.explorer-panel-actions > .ui-button,
+.explorer-detail-buttons > .ui-button {
+  padding-inline: 12px;
+}
+.explorer-graph > .explorer-panel-body {
+  padding: 8px;
+  container: explorer-plot / inline-size;
+}
+.explorer-graph {
+  display: flex;
+  flex-direction: column;
+}
+.explorer-graph > .explorer-panel-body:has(> .explorer-object-graph) {
+  display: flex;
+  flex: 1;
+}
+.explorer-object-graph {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+.explorer-object-graph > .explorer-graph-canvas {
+  flex: 1;
+  min-height: 360px;
+}
+.explorer-object-graph > .explorer-graph-canvas.is-sparse {
+  min-height: 240px;
+}
+.object-graph-node {
+  width: 142px;
+  min-height: 64px;
+  padding: 8px 12px;
+  text-align: center;
+}
+.explorer-object-graph .object-graph-canvas {
+  min-width: 560px;
+}
+.object-graph-node strong {
+  font-weight: 600;
+  line-height: 21px;
+}
+.object-graph-node span,
+.object-graph-center > span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.object-graph-center {
+  width: 176px;
+  min-height: 88px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+.object-graph-center-type {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.object-graph-center-code {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+.object-graph-code-prefix {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.object-graph-code-suffix {
+  flex-shrink: 0;
+}
+.object-graph-center-type,
+.object-graph-center-code {
+  color: var(--ui-text-secondary);
+}
+.object-graph-center-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  text-wrap: balance;
+}
+.explorer-graph-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 8px 0 12px;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.explorer-related-context {
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--ui-border);
+}
+.explorer-related-context .ui-button {
+  padding-inline: 0;
+}
+.explorer-related-context p {
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.explorer-detail > .explorer-panel-heading {
+  justify-content: flex-start;
+}
+.explorer-detail > .explorer-panel-heading h2 {
+  margin-right: auto;
+}
+.explorer-detail > .explorer-panel-heading .ui-button {
+  padding-inline: 0;
+}
+.explorer-page .ui-pagination {
+  padding: 8px;
+}
+.explorer-page .ui-pagination-controls {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+/* 이 업무 데이터 시안에서 승인한 작은 페이지네이션. 공통 기본 규격은 유지한다. */
+.explorer-page .ui-pagination button {
+  min-width: 28px;
+  min-height: 32px;
+  height: 32px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.explorer-ai-handoff {
+  margin: 12px 0 16px;
+}
+.explorer-detail-more {
+  border-bottom: 1px solid var(--ui-border);
+}
+.explorer-detail-more summary {
+  min-height: 40px;
+  padding: 8px 0;
+  color: var(--ui-brand-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  cursor: pointer;
+}
+.explorer-restricted-summary {
+  margin-bottom: 8px;
+  color: var(--ui-text-secondary);
+}
+.model-graph-zoom button {
+  min-height: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .explorer-workbench {
+    grid-template-columns: 304px minmax(0, 1fr) 304px;
+    gap: 12px;
+  }
+}
+@media (max-width: 1200px) {
+  .object-graph-node {
+    width: 120px;
+  }
+  .object-graph-center {
+    width: 148px;
+  }
+  .explorer-detail-body {
+    padding-inline: 12px;
+  }
+  .explorer-page
+    .ui-pagination
+    button:is(:first-child, :last-child, :nth-child(2), :nth-last-child(2)) {
+    min-width: 24px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 1023px) {
+  .explorer-panel-actions {
+    flex-wrap: wrap;
+  }
+  .explorer-graph > .explorer-panel-heading {
+    flex-wrap: wrap;
+  }
+  .explorer-detail-body {
+    max-height: none;
+  }
+}
+@media (max-width: 600px) {
+  .explorer-page .ui-pagination button {
+    font-size: 12px;
+  }
+  .explorer-object-graph > .explorer-graph-canvas {
+    height: 560px;
+  }
+  .explorer-object-graph .object-graph-canvas {
+    min-width: 560px;
+  }
+}
+@container explorer-plot (max-width: 500px) {
+  .object-graph-node {
+    width: 120px;
+  }
+  .object-graph-center {
+    width: 148px;
+  }
+}
+@container explorer-page (max-width: 1200px) {
+  .explorer-workbench {
+    grid-template-columns: 304px minmax(0, 1fr) 304px;
+    gap: 12px;
+  }
+}
+@container explorer-page (max-width: 960px) {
+  .explorer-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .explorer-search-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .explorer-workbench {
+    grid-template-columns: 304px minmax(0, 1fr);
+  }
+  .explorer-list {
+    grid-row: span 2;
+    align-self: start;
+  }
+  .explorer-detail {
+    grid-column: 2;
+  }
+}
+@container explorer-page (max-width: 600px) {
+  .explorer-workbench,
+  .explorer-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-list {
+    grid-row: auto;
+  }
+  .explorer-detail {
+    grid-column: auto;
+    grid-row: 2;
+    scroll-margin-top: 72px;
+  }
+  .explorer-graph {
+    grid-row: 3;
+  }
+  .explorer-detail-shortcut {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+}
+
+/* 일반 보기 도구는 제목 줄에 두고 전체 화면에서는 그림 안에서 제공한다. */
+.explorer-graph > .explorer-panel-heading {
+  flex-wrap: wrap;
+}
+.explorer-graph-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+.explorer-graph .explorer-panel-actions {
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+.explorer-list {
+  --explorer-row-min-height: 80px;
+  overflow: hidden;
+}
+.explorer-list .explorer-object-list {
+  grid-auto-rows: var(--explorer-row-min-height);
+  align-content: start;
+}
+.explorer-list .explorer-object-list[data-page-full='true'] {
+  grid-auto-rows: minmax(var(--explorer-row-min-height), 1fr);
+  align-content: stretch;
+}
+.explorer-list .explorer-object-row:last-child {
+  border-bottom: 0;
+}
+.explorer-list .explorer-object-row {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--explorer-row-min-height);
+  overflow: hidden;
+}
+.explorer-list .explorer-object-name,
+.explorer-list .explorer-object-meta > span,
+.explorer-list .explorer-object-row > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.explorer-list .explorer-panel-heading {
+  flex-shrink: 0;
+}
+
+@container explorer-page (max-width: 600px) {
+  .explorer-list {
+    --explorer-row-min-height: 48px;
+  }
+}
+
+.explorer-workbench {
+  --explorer-graph-height: 590px;
+}
+.explorer-graph {
+  height: var(--explorer-graph-height);
+}
+.explorer-detail {
+  display: flex;
+  height: var(--explorer-graph-height);
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.explorer-detail > .explorer-panel-heading {
+  flex-shrink: 0;
+}
+.explorer-detail > .explorer-detail-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+.explorer-graph > .explorer-panel-heading {
+  flex-shrink: 0;
+}
+.explorer-graph > .explorer-panel-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.explorer-graph > .explorer-panel-body > div {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.explorer-graph .explorer-graph-canvas:not(:fullscreen) {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.explorer-graph :is(.model-graph-caption, .explorer-graph-summary) {
+  flex-shrink: 0;
+  margin: 12px 0 0;
+}
+@container explorer-page (max-width: 600px) {
+  .explorer-list:has(.explorer-related-context) {
+    --explorer-row-min-height: 72px;
+  }
+}

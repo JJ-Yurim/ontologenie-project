@@ -12,3 +12,9 @@ AI가 제안한 데이터 관계를 사람이 검토하고 승인해 반영하�
 - 데이터 반영이 실패하면 승인 기록도 함께 되돌리도록 처리했습니다.
 
 [포트폴리오에서 프로젝트 보기](https://jj-yurim.github.io/Portfolio/#projects)
+
+## 코드 구성과 로컬 실행
+
+- [backend](backend)의 Spring Boot API와 Flyway 마이그레이션, [frontend](frontend)의 React 앱, [ai](ai)의 FastAPI 서비스가 포함되어 있습니다.
+- 각 서비스의 .env.example을 참고하여 로컬 DB와 AI 제공자 주소를 설정합니다. 실제 운영 DB나 기업 ERP·MES 데이터 대신 로컬 테스트 데이터가 필요합니다.
+- 원격 운영 절차, 기업 명세와 업무 데이터는 제외했습니다. 전체 데이터 연동 시연에는 별도로 준비한 소스 DB가 필요합니다.
